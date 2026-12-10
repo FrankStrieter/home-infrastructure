@@ -14,7 +14,7 @@ db() {
      {{ vaultwarden_root | ansible.builtin.quote }}/app/db.sqlite3-wal
 
   # renovate: docker=alpine/sqlite
-  local sqlite_version=3.53.4
+  local sqlite_version=3.54.1
 
   docker container \
          run \

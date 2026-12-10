@@ -7,5 +7,5 @@ traefik_users:
   dashboard: {}
 
 # renovate: docker=traefik
-traefik_image_version: v3.8.1
+traefik_image_version: v3.8.2
 traefik_image: "traefik:{{ traefik_image_version }}"

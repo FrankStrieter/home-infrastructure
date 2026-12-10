@@ -4,6 +4,8 @@ BindsTo=docker.service
 Requires={{ immich_media_mount_unit }}
 After=docker.service {{ immich_media_mount_unit }}
 RequiresMountsFor={{ immich_media_mount_path }}
+# Do not start the stack unless the CIFS mount is active. The role also
+# verifies this before creating any media directories.
 OnFailure=unit-status-mail@%n.service
 
 [Service]

@@ -23,6 +23,7 @@ services:
   tunnel:
     image: cloudflare/cloudflared:2026.12.0  
     command: -metrics 0.0.0.0:20241 tunnel run
+    restart: unless-stopped
     environment:
       - TUNNEL_TOKEN={{ vaultwarden_terraform.outputs.tunnel_token.value.token }}
     networks:
@@ -32,4 +33,3 @@ services:
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-tunnel.rule=Host(`{{ vaultwarden_tunnel_domain | mandatory }}`) && PathPrefix(`/metrics`)
       - traefik.http.routers.${COMPOSE_PROJECT_NAME}-tunnel.entrypoints=https
       - traefik.http.services.${COMPOSE_PROJECT_NAME}-tunnel.loadbalancer.server.port=20241
- 

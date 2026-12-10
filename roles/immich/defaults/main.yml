@@ -2,6 +2,7 @@ immich_root: "/data/{{ ansible_role_name }}"
 immich_media_mount_path: "{{ immich_root }}/app"
 immich_media_mount_unit: data-immich-app.mount
 immich_smb_share: //datengrab.strieter.dev/immich
+immich_smb_host: "{{ immich_smb_share.split('/')[2] }}"
 immich_uid: 0
 immich_gid: 0
 immich_database_storage_type: SSD

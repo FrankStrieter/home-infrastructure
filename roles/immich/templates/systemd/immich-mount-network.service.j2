@@ -1,0 +1,14 @@
+[Unit]
+Description=Check DNS for Immich media share
+Wants=network-online.target
+After=network-online.target
+Before={{ immich_media_mount_unit }}
+OnFailure=unit-status-mail@%n.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for attempt in $(seq 1 6); do if /usr/bin/getent ahostsv4 "{{ immich_smb_host | ansible.builtin.mandatory }}" >/dev/null 2>&1; then exit 0; fi; echo "Immich media share host {{ immich_smb_host | ansible.builtin.mandatory }} is not resolvable (attempt $${attempt}/6); retrying in 10 seconds" >&2; /usr/bin/sleep 10; done; echo "Unable to resolve Immich media share host {{ immich_smb_host | ansible.builtin.mandatory }} after 6 attempts; CIFS mount will not be started" >&2; exit 1'
+RemainAfterExit=true
+
+[Install]
+WantedBy=multi-user.target

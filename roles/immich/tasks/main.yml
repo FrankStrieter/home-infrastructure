@@ -72,6 +72,7 @@
     mode: "0644"
   loop:
     - immich.service
+    - immich-mount-network.service
     - "{{ immich_media_mount_unit }}"
   register: immich_systemd_unit_files
   notify: Restart immich service
@@ -139,6 +140,13 @@
       }}
     enabled: true
     daemon_reload: true
+
+- name: Verify that the Immich media share is mounted
+  ansible.builtin.command:
+    cmd: "findmnt --mountpoint {{ immich_media_mount_path | ansible.builtin.quote }}"
+  register: immich_media_mount_check
+  changed_when: false
+  failed_when: immich_media_mount_check.rc != 0
 
 - name: Create Immich media directories
   ansible.builtin.file:

@@ -6,6 +6,23 @@ docker_users:
 # IPv6 support with NAT for containers, so they are not exposed to the
 # internet.
 docker_daemon_options:
+  # Keep the resolver supplied by the local router for internal names, but
+  # provide public fallbacks for containers when the router is temporarily
+  # unavailable during boot. /etc/resolv.conf remains DHCP-managed.
+  dns: >-
+    {{
+      (
+        [ansible_facts.default_ipv4.gateway | default('')] +
+        (ansible_facts.dns.nameservers | default([])) +
+        ['1.1.1.1', '8.8.8.8']
+      ) |
+      reject('equalto', '') |
+      reject('equalto', '127.0.0.1') |
+      reject('equalto', '127.0.0.53') |
+      reject('equalto', '::1') |
+      unique |
+      list
+    }}
   ipv6: true
   fixed-cidr-v6: fd00:c0ff:ee::/48
   experimental: true
